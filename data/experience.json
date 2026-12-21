@@ -7,6 +7,7 @@
       "description": [
         "Designed and developed the TaskaTask Admin Panel using Next.js.",
         "Built the TaskaTask mobile application using Expo and React Native.",
+        "Built Paata, a Bangla-first plant marketplace app, with Expo, React Native and a Strapi backend.",
         "Implemented state management with Redux for scalable mobile architecture."
       ]
     },

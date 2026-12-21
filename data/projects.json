@@ -134,6 +134,43 @@
       "demo": ""
     },
     {
+      "id": "paata",
+      "title": "Paata",
+      "tag": "Enterprise Mobile",
+      "category": "Mobile",
+      "description": "A Bangla-first plant marketplace for Bangladesh, built at Dhrubok Infotech. Browse nurseries nearest first, order from several sellers in one cart, chat with sellers, list a plant in three steps with Gemini AI identifying it from a photo, and set care reminders. A Turborepo monorepo pairing an Expo app with a Strapi 5 API on PostgreSQL.",
+      "stack": [
+        "Expo SDK 58",
+        "React Native",
+        "Redux Toolkit",
+        "NativeWind",
+        "Strapi 5",
+        "PostgreSQL",
+        "Gemini AI"
+      ],
+      "preview": {
+        "kind": "mobile",
+        "images": [
+          {
+            "src": "/projects/paata-1.webp",
+            "alt": "Paata feed of nursery plants with category filters"
+          },
+          {
+            "src": "/projects/paata-2.webp",
+            "alt": "Paata post details with photo gallery and price"
+          },
+          {
+            "src": "/projects/paata-3.webp",
+            "alt": "Paata listing flow with AI plant identification"
+          }
+        ]
+      },
+      "live": "",
+      "frontend": "",
+      "backend": "",
+      "demo": ""
+    },
+    {
       "id": "taskatask",
       "title": "TaskaTask",
       "tag": "Enterprise Mobile",

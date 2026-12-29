@@ -432,6 +432,11 @@ export default function Overlay() {
                           {project.stack.join(" · ")}
                         </p>
                         <div className="flex shrink-0 items-center gap-4">
+                          {project.caseStudyUrl && (
+                            <TextLink href={project.caseStudyUrl} newTab={false}>
+                              Case study
+                            </TextLink>
+                          )}
                           {project.liveUrl && (
                             <TextLink href={project.liveUrl}>Live</TextLink>
                           )}

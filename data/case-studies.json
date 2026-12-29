@@ -1,0 +1,150 @@
+{
+  "studies": [
+    {
+      "id": "paata",
+      "title": "Paata",
+      "nativeTitle": "পাতা",
+      "tagline": "A Bangla-first plant marketplace for Bangladesh.",
+      "summary": [
+        "Paata connects plant buyers with nurseries across Bangladesh. Buyers browse plants, pots, seeds and sets from nurseries near them, order from several sellers through one cart, and chat with a seller before they buy. Sellers list a plant in three steps, with Gemini AI identifying it from a photo, and track every order through to delivery.",
+        "I built it at Dhrubok Infotech as a Turborepo monorepo: an Expo / React Native app, a Strapi 5 API on PostgreSQL, a typed API client the app goes through for every request, and shared design tokens. The whole interface is in Bangla by default, down to Bangla numerals in prices and stock counts."
+      ],
+      "facts": [
+        { "label": "Role", "value": "Mobile & backend developer" },
+        { "label": "Company", "value": "Dhrubok Infotech" },
+        { "label": "Period", "value": "Jun — Dec 2026" },
+        { "label": "Platform", "value": "Android (Expo)" }
+      ],
+      "stack": [
+        "Expo SDK 58",
+        "React Native",
+        "Expo Router",
+        "Redux Toolkit",
+        "NativeWind",
+        "Strapi 5",
+        "PostgreSQL",
+        "Gemini AI",
+        "Turborepo"
+      ],
+      "hero": {
+        "src": "/work/paata/hero.webp",
+        "alt": "Paata app overview: feed, post details and AI plant identification screens"
+      },
+      "video": {
+        "src": "/work/paata/paata.mp4",
+        "poster": "/work/paata/video-poster.jpg",
+        "label": "Paata app film: browsing the feed, visiting a nursery, viewing a post, the cart, AI plant identification and care reminders. No sound."
+      },
+      "ogImage": "/work/paata/og.jpg",
+      "sections": [
+        {
+          "id": "discover",
+          "heading": "Finding a plant",
+          "intro": "The Feed tab is the front door: every in-stock post from all of Bangladesh, narrowed down by place, category and a handful of filters.",
+          "screens": [
+            {
+              "src": "/work/paata/01-feed.webp",
+              "title": "Feed",
+              "body": "Posts from every nursery, filtered by category chips (seedlings, orchids, pots, seeds, sets) and a district picker at the top. Each card carries the plant's origin, flowering state and age, the nursery's name, live stock and price, all in Bangla numerals. Only posts with stock left are shown."
+            },
+            {
+              "src": "/work/paata/01b-feed-pots.webp",
+              "title": "More than plants",
+              "body": "The same feed switched to Pots. Cards adapt to the category, so a pot shows its material, shape and size in inches instead of a plant's age and flowering state."
+            },
+            {
+              "src": "/work/paata/12-filters.webp",
+              "title": "Filters",
+              "body": "Sort by newest, nearest or price, then narrow by category, plant type (indoor, outdoor, medicinal, fruit, flower) and by district and area. Nearest sorts by straight-line distance from the buyer's saved position, which is never shown to anyone else."
+            }
+          ]
+        },
+        {
+          "id": "post",
+          "heading": "One post, in full",
+          "intro": "Post details answers the three questions a buyer has before ordering: what is it, what does it cost, and who is selling it.",
+          "screens": [
+            {
+              "src": "/work/paata/02-post-details.webp",
+              "title": "Post details",
+              "body": "A swipeable, zoomable photo gallery with a stock badge, the price per piece, and a quantity stepper that feeds straight into Add to cart. A post can also be shared as a link that opens the same screen."
+            },
+            {
+              "src": "/work/paata/03-post-specs.webp",
+              "title": "Price ranges and specs",
+              "body": "Sellers can set up to five price ranges, so the price drops at larger quantities (here ৳780 to ৳850 a piece). The Summary tab lists the growing medium, age, origin, condition and the seller's own note."
+            },
+            {
+              "src": "/work/paata/04-post-seller.webp",
+              "title": "Seller tab",
+              "body": "The nursery behind the post, with its district, area and distance from the buyer, and a button to contact the seller directly or open a chat from the bottom bar."
+            }
+          ]
+        },
+        {
+          "id": "nurseries",
+          "heading": "Nurseries",
+          "intro": "The Marketplace tab turns the feed around: instead of plants, it lists the nurseries selling them, nearest first.",
+          "screens": [
+            {
+              "src": "/work/paata/05-marketplace.webp",
+              "title": "Marketplace",
+              "body": "Each nursery card shows its location and distance, a strip of its latest posts, its ratings for product quality, delivery and response, and its numbers: stock, posts, pieces sold and completed orders."
+            },
+            {
+              "src": "/work/paata/06a-seller-page-top.webp",
+              "title": "Seller page",
+              "body": "One nursery's page: average rating, total sold, transactions, stock count and active posts, with buttons to contact, chat with or save the nursery as a favourite."
+            },
+            {
+              "src": "/work/paata/06-seller-gallery.webp",
+              "title": "Ratings and active posts",
+              "body": "Buyers rate a seller once per completed order on four scores: quality, delivery, response and packaging. Below the rating breakdown, every in-stock post from the nursery as a photo grid."
+            }
+          ]
+        },
+        {
+          "id": "buying",
+          "heading": "Buying",
+          "intro": "One cart for everything, kept on the server rather than on the phone.",
+          "screens": [
+            {
+              "src": "/work/paata/07-cart.webp",
+              "title": "Cart, split by seller",
+              "body": "Items are grouped by nursery, and each nursery's part is ordered on its own, becoming one order that moves through Pending, Processed and Completed. Quantities are capped at the seller's stock, and the price per piece follows the price ranges as the quantity changes."
+            }
+          ]
+        },
+        {
+          "id": "selling",
+          "heading": "Selling",
+          "intro": "Listing a plant takes three steps: photos, details, price. The second step is where most sellers would give up, so AI fills it in.",
+          "screens": [
+            {
+              "src": "/work/paata/09-add-item-photos.webp",
+              "title": "Step 1: photos",
+              "body": "Pick a category, then add up to five photos from the gallery or camera. The first photo becomes the cover. Photos are shrunk on the phone before they upload, so listing works on a slow connection."
+            },
+            {
+              "src": "/work/paata/10-ai-identification.webp",
+              "title": "Step 2: AI identification",
+              "body": "Gemini identifies the plant from the cover photo and fills in its common, scientific, local and English names with a confidence score. When the plant isn't in Paata's plant database yet, the seller is told the details are AI-generated and an admin verifies them later."
+            }
+          ]
+        },
+        {
+          "id": "care",
+          "heading": "Caring for it",
+          "intro": "Buying the plant is the start. Paata also reminds people to look after it.",
+          "screens": [
+            {
+              "src": "/work/paata/11-care-reminder.webp",
+              "title": "Care reminders",
+              "body": "Set a reminder to water, fertilise or prune, with a label, date and time. Reminders ring as local alarms, and the app explains up front when Android needs the Alarms & reminders permission for them to ring on time."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

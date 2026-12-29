@@ -1,0 +1,23 @@
+{
+  "name": "paata-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Remotion source for the Paata case study film shown at /work/paata",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render Paata ../public/work/paata/paata.mp4 --codec=h264 --crf=26 --x264-preset=slow --muted",
+    "poster": "remotion still Paata ../public/work/paata/video-poster.jpg --frame=80 --image-format=jpeg --jpeg-quality=88",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.552",
+    "@remotion/fonts": "4.0.552",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.552"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "typescript": "^5.6.3"
+  }
+}

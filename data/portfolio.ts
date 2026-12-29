@@ -5,6 +5,7 @@
  *   profile.json     name, title, tagline, location, status, email, socials
  *   experience.json  jobs (role, company, period, description bullets)
  *   projects.json    filter categories + projects (links, stack, preview images)
+ *   case-studies.json  long-form write-ups served at /work/<id> (see case-studies.ts)
  *   skills.json      skill groups shown on the Capabilities floor
  *   about.json       About floor heading, paragraphs and facts
  *   contact.json     Contact floor blurb
@@ -66,6 +67,8 @@ export interface ProjectItem {
   backendUrl?: string;
   /** Demo video for projects without a public live URL */
   demoUrl?: string;
+  /** In-site write-up, e.g. /work/paata (see case-studies.json) */
+  caseStudyUrl?: string;
 }
 
 export interface SkillGroup {
@@ -215,7 +218,8 @@ function parseProjects(raw: unknown): {
       liveUrl: optionalUrl(p.live, `${w}.live`),
       frontendUrl: optionalUrl(p.frontend, `${w}.frontend`),
       backendUrl: optionalUrl(p.backend, `${w}.backend`),
-      demoUrl: optionalUrl(p.demo, `${w}.demo`)
+      demoUrl: optionalUrl(p.demo, `${w}.demo`),
+      caseStudyUrl: optionalUrl(p.caseStudy, `${w}.caseStudy`)
     };
   });
 

@@ -1,0 +1,144 @@
+% Build: pdflatex resume.tex (run twice), then copy resume.pdf to public/resume.pdf
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[scaled=1]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.5}\selectfont
+
+\setlist[itemize]{leftmargin=1.5em, labelsep=0.5em, topsep=0pt, partopsep=0pt, parsep=0pt, itemsep=0pt}
+
+% One blank line above every section and entry
+\newcommand{\gap}{\par\vspace{\baselineskip}}
+\newcommand{\ressection}[1]{\textbf{#1}\par}
+\newcommand{\job}[2]{\textit{#1}\hfill #2\par}
+\newcommand{\project}[1]{\textit{#1}\par}
+
+\begin{document}
+
+\begin{center}
+  \linespread{1}\selectfont
+  {\fontsize{14}{15.8}\selectfont\textbf{Novodip Mondal}\par}
+  \vspace{1bp}
+  {\fontsize{12}{14.8}\selectfont
+  01783371196 | \href{mailto:neptune.navo@gmail.com}{neptune.navo@gmail.com} | \href{https://novodip.site/}{Portfolio} | \href{https://www.linkedin.com/in/novodip/}{LinkedIn} | \href{https://github.com/Novo1999}{Github}\par
+  Dhanmondi, Dhaka, Bangladesh\par}
+\end{center}
+\vspace{12pt}
+
+\ressection{Education}
+\begin{itemize}
+  \item Bachelor of Computer Science \& Engineering from Dhaka City College (National University)\hfill Graduated 2025, CGPA 3.54
+\end{itemize}
+
+\gap
+\ressection{Work Experience}
+\job{Junior Software Engineer (Frontend), Dhrubok Infotech Services Ltd., Dhaka}{October 2025 -- Present}
+\begin{itemize}
+  \item Built a mobile app using Expo and React Native for managing workspaces, tasks, projects, and team chats.
+  \item Used Expo (React Native) to build and deploy the cross-platform mobile app, so one codebase works on both iOS and Android.
+  \item Used Next.js to build an admin panel for TaskaTask, allowing the team to add and manage preloaded data for new users.
+  \item Used Redux Toolkit to manage app-wide state in a normalized structure, making the codebase easier to maintain and debug.
+  \item Used Server-Sent Events (SSE) to power real-time chat delivery so messages appear instantly without polling the server.
+  \item Used real-time chat with messaging, read receipts, message forwarding, and scheduled delivery for seamless team communication.
+\end{itemize}
+
+\gap
+\job{Junior Frontend Developer (Internal Contract), Uplift via Wensyve, Remote}{April 2025 -- August 2025}
+\begin{itemize}
+  \item Built a trainer CRM web app in Next.js 15 for managing clients, workout plans, meal plans, and fitness programs.
+  \item Used Next.js 15 as the core framework with TanStack Query for all API calls, keeping server state synced and cached efficiently.
+  \item Used DnD Kit to implement drag-and-drop across meal plans, workout plans, and programs, so trainers can reorder content without typing.
+  \item Used TanStack Query to handle all data fetching and caching, reducing redundant API calls and keeping the UI in sync with the server.
+  \item Used complex client-side state logic to handle nested features like exercise switching, meal plan scheduling, and client program instances.
+\end{itemize}
+
+\gap
+\job{Junior Frontend Developer, Wensyve, Remote}{August 2024 -- September 2025}
+\begin{itemize}
+  \item Built and maintained multiple client-facing web platforms including an e-commerce site, 2 medical LMS platforms, and their admin panels.
+  \item Used Next.js and TanStack Query to build Bin Mahmud, a full e-commerce site for clothing and products, covering product pages, cart, and checkout.
+  \item Used Next.js and TanStack Query to build Mediverse and The Clinician, two medical course platforms for students, including an exam portal with real-time participation.
+  \item Used Next.js to build 3 admin panels (Wenventory, CCR Academy, Clinician/Mediverse) so clients and shop owners could manage products, courses, categories, and videos.
+  \item Used Astro and Directus CMS to build a component-driven frontend that conditionally renders Flowbite blocks based on content added by editors in the CMS.
+\end{itemize}
+
+\gap
+\ressection{Skills}
+\begin{itemize}
+  \item Technical: React, Next.js (SSR, SSG, ISR, App Router/RSC), TypeScript, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS, Redux Toolkit, TanStack Query, Context API
+  \item Real-time \& APIs: REST APIs, WebSockets, Server-Sent Events (SSE)
+  \item Familiar with: Node.js, Express.js, NestJS, MongoDB, PostgreSQL, Docker
+  \item Tools \& Others: Git, AI-Assisted Development (Claude Code, Codex)
+\end{itemize}
+
+\gap
+\ressection{Projects}
+\project{Paata -- \href{https://www.novodip.site/work/paata}{Case Study} -- Expo, React Native, Redux Toolkit, Strapi 5, PostgreSQL, Gemini AI}
+\begin{itemize}
+  \item Built a Bangla-first plant marketplace app where buyers order from multiple nurseries through a single cart.
+  \item Used Expo and React Native to build the Android app, covering the feed, filters, seller pages, orders, and chat.
+  \item Used Strapi 5 and PostgreSQL to build the backend API, with orders split by seller and quantity-based pricing.
+  \item Used Gemini AI to identify plants from a photo and fill in their names, so sellers can list a plant in three steps.
+  \item Used Turborepo to share a typed API client and design tokens between the mobile app and the admin panel.
+\end{itemize}
+
+\gap
+\project{DocuFlash -- \href{https://docuflash-frontend.vercel.app/}{Live Link} -- \href{https://github.com/Novo1999/docuflash-frontend}{Frontend Repo} -- \href{https://github.com/Novo1999/Docuflash-Backend}{Backend Repo} -- \href{https://github.com/Novo1999/docuflash-mobile}{Mobile Repo} -- Next.js 16, React 19, Tailwind CSS v4, HeroUI, UploadThing, TypeScript}
+\begin{itemize}
+  \item Built an instant file-sharing web app where users upload PDFs, docs, and archives to get shareable links in seconds without signing up.
+  \item Used Next.js 16 App Router with React Server Components to build a fast upload flow, improving performance for anonymous users.
+  \item Used UploadThing to handle file storage and delivery, so uploads stay fast and reliable without managing storage infrastructure directly.
+  \item Used Zod and React Hook Form to validate and manage password-protection and auto-expiry settings on each shared link.
+  \item Built a companion mobile app using Expo SDK 56 and React Native so users can create and share password-protected, self-expiring links from their phone.
+\end{itemize}
+
+\gap
+\project{The Clinician -- \href{https://theclinician.org/en}{Live Link} -- Next.js, TanStack Query, ZenUI}
+\begin{itemize}
+  \item Built a medical course and exam platform for students to enroll in courses and participate in live exams.
+  \item Used Next.js with ISR to build course and exam pages, reducing page load times by 60\% for returning visitors.
+  \item Used TanStack Query to handle all API calls and cache server state, keeping course and exam data in sync efficiently.
+  \item Used ZenUI components to build a fully responsive UI so the platform works across all screen sizes for students.
+  \item Built a real-time exam portal where students can participate in exams, see live scoring, and track their results.
+\end{itemize}
+
+\gap
+\project{TaskaTask -- \href{https://www.youtube.com/watch?v=K2l2Umhyirk}{Demo Link} -- Next.js (Admin), Expo, React Native, Redux Toolkit, SSE}
+\begin{itemize}
+  \item Built a mobile app using Expo and React Native for managing workspaces, tasks, projects, and team chats.
+  \item Used Redux Toolkit to manage normalized app state across tasks, chat, and user data, making the codebase easier to maintain.
+  \item Used Server-Sent Events (SSE) to power real-time chat delivery so messages appear instantly without polling the server.
+  \item Used Next.js to build an admin panel for TaskaTask, allowing the team to manage and preload data for new users.
+  \item Used Expo and React Native so one codebase deploys to both iOS and Android, reducing development and maintenance effort.
+\end{itemize}
+
+\gap
+\project{Bin Mahmud -- \href{https://binmahmud.com/}{Live Link} -- Next.js, SurjoPay, Tailwind CSS, Swiper.js}
+\begin{itemize}
+  \item Built a full e-commerce site for a clothing and attar brand covering product pages, cart, and checkout.
+  \item Used Next.js server-side fetch for all API calls so product and category pages load with up-to-date data on every request.
+  \item Used SurjoPay to integrate local payment processing so customers can complete purchases in Bangladeshi Taka.
+  \item Used Swiper.js to build product carousels and image sliders, improving how customers browse products visually.
+  \item Used Tailwind CSS to build the entire UI from scratch without any component library, keeping the bundle lean.
+\end{itemize}
+
+\gap
+\project{Wenventory -- Next.js, Axios, Tailwind CSS}
+\begin{itemize}
+  \item Built a multi-client admin panel for shop owners to manage their entire store data from one place.
+  \item Used Next.js as the core framework to build a fast, scalable admin UI used across multiple client businesses.
+  \item Used Axios for all client-side API calls to handle products, categories, inventory, vendors, sales, and purchases.
+  \item Built with a multi-vendor architecture so each shop owner can independently manage their own store data.
+  \item Covered full inventory lifecycle including product uploads, image management, purchase tracking, and sales reporting.
+\end{itemize}
+
+\end{document}

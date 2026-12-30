@@ -145,6 +145,168 @@
           ]
         }
       ]
+    },
+    {
+      "id": "taskatask",
+      "title": "TaskaTask",
+      "tagline": "A field-service app that carries a job from the first message to the last step.",
+      "summary": [
+        "TaskaTask is for teams whose work happens on site. A task holds the place, the people, the deadline, the cost and the steps to follow, and the person doing it runs those steps from the phone while the app keeps the time. Chat, a calendar, saved locations and reusable templates sit around the same tasks.",
+        "I work on it at Dhrubok Infotech as part of a team, on the Expo / React Native app. My work covers much of task execution, the calendar and appointments, locations, processes, workspaces and the chat interface. State lives in Redux Toolkit, every request goes through one RTK Query API, and chat messages arrive over server-sent events.",
+        "The screenshots and the film use sample data. The company, people, addresses and amounts in them are made up."
+      ],
+      "facts": [
+        { "label": "Role", "value": "Junior Software Engineer (Frontend)" },
+        { "label": "Company", "value": "Dhrubok Infotech" },
+        { "label": "Period", "value": "2025 — 2026" },
+        { "label": "Platform", "value": "React Native (Expo)" }
+      ],
+      "stack": [
+        "Expo SDK 58",
+        "React Native",
+        "TypeScript",
+        "Expo Router",
+        "Redux Toolkit",
+        "RTK Query",
+        "Server-sent events",
+        "Google Maps",
+        "Reanimated",
+        "Firebase"
+      ],
+      "hero": {
+        "src": "/work/taskatask/hero.webp",
+        "alt": "TaskaTask app overview: calendar, task execution and group chat screens"
+      },
+      "video": {
+        "src": "/work/taskatask/taskatask.mp4",
+        "poster": "/work/taskatask/video-poster.jpg",
+        "label": "TaskaTask app film: the dashboard, the calendar, a task and its cost, running the steps on site, the location and its parking, task templates, the crew chat and the assistant. No sound."
+      },
+      "ogImage": "/work/taskatask/og.jpg",
+      "sections": [
+        {
+          "id": "day",
+          "heading": "The day",
+          "intro": "Work starts with two questions: what is there to do, and when. The dashboard answers the first and the calendar the second.",
+          "screens": [
+            {
+              "src": "/work/taskatask/01-dashboard.webp",
+              "title": "Dashboard",
+              "body": "Workspaces, chats, projects, appointments, tasks, processes, people and locations each get a card with a count and a plus button that creates one directly. The camera button takes a photo and carries it into a new task."
+            },
+            {
+              "src": "/work/taskatask/02-calendar.webp",
+              "title": "Calendar",
+              "body": "Appointments and scheduled tasks share one grid. Today's grid opens a gap at the current minute, with shortcuts to write a note, chat, call, take a photo, talk or add a task. Tasks without a set time wait in an Unscheduled tab instead of being placed at a guess."
+            },
+            {
+              "src": "/work/taskatask/03-month.webp",
+              "title": "Month",
+              "body": "The month sits above the selected day's hours and folds down to a single week when the hours need the room. The line under the grid counts that day's tasks and appointments."
+            }
+          ]
+        },
+        {
+          "id": "task",
+          "heading": "The task",
+          "intro": "Everything else in the app hangs off a task, so its list has to be quick to scan and its details have to be complete.",
+          "screens": [
+            {
+              "src": "/work/taskatask/04-task-list.webp",
+              "title": "Task list",
+              "body": "Finished work is hidden by default, and the list narrows by status, priority, workspace, project, assignee, deadline or location. Each row shows who handed the task to whom, when it is due, its cost, its planned time and how far along it is."
+            },
+            {
+              "src": "/work/taskatask/05-task-details.webp",
+              "title": "Task details",
+              "body": "One read-only card holds every field, including the custom ones a team adds, such as a unit number or a temperature reading. The activity log sits underneath, and a task with a process gets an execution log as well."
+            },
+            {
+              "src": "/work/taskatask/06-task-cost.webp",
+              "title": "Task cost",
+              "body": "A cost is an estimate, a quote or an invoice, split into assignee, materials, tools, rental, transport, travel and other. It can be typed in, or scanned from a photo or document, which fills in the totals for you to review."
+            }
+          ]
+        },
+        {
+          "id": "site",
+          "heading": "On site",
+          "intro": "This is the part done with one hand on the phone: following the steps, keeping the time and finding the way in.",
+          "screens": [
+            {
+              "src": "/work/taskatask/07-execution.webp",
+              "title": "Task execution",
+              "body": "Each step has its own timer, and the task's time is the sum of its steps. Starting a step pauses the one running in the same task, and leaving the app pauses the work. On return, a card shows how long you worked and how long you were away."
+            },
+            {
+              "src": "/work/taskatask/08-location.webp",
+              "title": "Location",
+              "body": "A saved place holds more than an address: opening hours, parking, access, arrival and closing instructions, and the person responsible. It is entered once and reused by every task there."
+            },
+            {
+              "src": "/work/taskatask/09-parking.webp",
+              "title": "Parking",
+              "body": "Parking spots are pins on a satellite map, marked free or paid, each with its own notes. From there the spot opens in Google Maps, Waze or HERE WeGo."
+            }
+          ]
+        },
+        {
+          "id": "repeat",
+          "heading": "Work that repeats",
+          "intro": "Most field jobs are ones the team has done before, so the setup can be saved.",
+          "screens": [
+            {
+              "src": "/work/taskatask/10-processes.webp",
+              "title": "Processes",
+              "body": "A process is an ordered list of steps, each with a planned duration, the actions to take, and photos or video. Saved processes can be joined into a new one, with steps reordered or dropped and the originals left alone."
+            },
+            {
+              "src": "/work/taskatask/11-templates.webp",
+              "title": "Task templates",
+              "body": "Teams build their own task forms. When you name a new task, the name doubles as a search, and matching templates appear underneath as you type."
+            },
+            {
+              "src": "/work/taskatask/12-template.webp",
+              "title": "Inside a template",
+              "body": "A template is a set of rows, each holding up to three fields that can be dragged into place. It can also carry one saved process, here the five steps of a rooftop unit service."
+            }
+          ]
+        },
+        {
+          "id": "people",
+          "heading": "The people",
+          "intro": "Questions about a job should stay next to the job, so chat is part of the app and not a separate one.",
+          "screens": [
+            {
+              "src": "/work/taskatask/13-chats.webp",
+              "title": "Chat list",
+              "body": "General, project and task chats sit under separate pills with their own counts. A row also shows an unsent draft, someone typing or the last call."
+            },
+            {
+              "src": "/work/taskatask/14-crew-chat.webp",
+              "title": "Group chat",
+              "body": "Messages arrive over an event stream that reconnects when the network or the app comes back. Typing a member's name by hand mentions them, and a voice recording becomes a draft to listen to before it is sent."
+            },
+            {
+              "src": "/work/taskatask/15-workspaces.webp",
+              "title": "Workspaces",
+              "body": "A workspace groups members, projects and places. Members join as owner, admin, member or guest, for good or for a set period such as a month or a year."
+            }
+          ]
+        },
+        {
+          "id": "assistant",
+          "heading": "Asking instead of tapping",
+          "intro": "With gloves on or a ladder in the way, saying what you want beats finding the screen. The team built an assistant into the app for that.",
+          "screens": [
+            {
+              "src": "/work/taskatask/16-assistant.webp",
+              "title": "Assistant",
+              "body": "It takes speech or typing and works through the same requests and screens as the rest of the app. Anything that changes data is confirmed once and anything destructive twice, and that check sits in the code, not in the prompt. It runs on Gemini Live with the person's own API key, kept in the phone's secure storage."
+            }
+          ]
+        }
+      ]
     }
   ]
 }

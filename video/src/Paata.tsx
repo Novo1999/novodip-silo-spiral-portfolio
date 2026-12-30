@@ -1,17 +1,13 @@
-import type { CSSProperties } from "react";
-import { AbsoluteFill, Easing, Img, interpolate, spring, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Img, interpolate, spring, staticFile, useCurrentFrame } from "remotion";
 import { Bezel, H, PhoneScreens, W } from "./Phone";
-import { CAMERA, CAPTIONS, FPS, OUTRO, SELL, type Cam } from "./timeline";
+import { cameraAt, clamp, inOut, Rise } from "./stage";
+import { CAMERA, CAPTIONS, FPS, OUTRO, SELL } from "./timeline";
 
 // Brand colours from Paata's own design tokens.
 const GREEN = "#38601a";
 const DEEP = "#1f360e";
 const GOLD = "#beb864";
 const CREAM = "#f6f8ee";
-
-const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
-const out = Easing.bezier(0.16, 1, 0.3, 1);
-const inOut = Easing.bezier(0.65, 0, 0.2, 1);
 
 const LEAF = "M0 100 C 10 30, 70 -10, 200 0 C 190 110, 110 170, 30 150 C 60 110, 100 80, 140 55 C 90 72, 45 100, 18 142 C 8 130, 2 116, 0 100 Z";
 
@@ -66,19 +62,8 @@ const Dark = () => {
   );
 };
 
-const camera = (f: number): Omit<Cam, "at"> => {
-  const next = CAMERA.findIndex((c) => c.at > f);
-  if (next === -1) return CAMERA[CAMERA.length - 1];
-  if (next === 0) return CAMERA[0];
-  const a = CAMERA[next - 1];
-  const b = CAMERA[next];
-  const t = interpolate(f, [a.at, b.at], [0, 1], { easing: next === 1 ? out : inOut });
-  const mix = (k: keyof Cam) => a[k] + (b[k] - a[k]) * t;
-  return { px: mix("px"), py: mix("py"), fx: mix("fx"), fy: mix("fy"), s: mix("s"), tilt: mix("tilt") };
-};
-
 const Phone = () => {
-  const c = camera(useCurrentFrame());
+  const c = cameraAt(CAMERA, useCurrentFrame());
   return (
     <div
       style={{
@@ -95,18 +80,6 @@ const Phone = () => {
         <PhoneScreens />
       </div>
     </div>
-  );
-};
-
-/** One line sliding up out of its own mask. */
-const Rise = ({ delay, style, children }: { delay: number; style?: CSSProperties; children: string }) => {
-  const f = useCurrentFrame();
-  const y = interpolate(f, [delay, delay + 20], [115, 0], { ...clamp, easing: out });
-  return (
-    // Padding keeps Bangla vowel signs and descenders inside the mask.
-    <span style={{ display: "block", overflow: "hidden", padding: "0.12em 0 0.2em", margin: "-0.12em 0 -0.2em" }}>
-      <span style={{ display: "block", transform: `translateY(${y}%)`, ...style }}>{children}</span>
-    </span>
   );
 };
 

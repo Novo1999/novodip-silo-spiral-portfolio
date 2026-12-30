@@ -32,9 +32,9 @@ Each project needs `id`, `title`, `tag` (label beside the title), `category` (on
 
 The JSON is validated at build time. A mistake fails `npm run build` with a message naming the file and field, e.g. `[data] projects.json projects[1]: (docuflash-mobile) has category "Mobil"`.
 
-## Paata film
+## Case study films
 
-The video at `/work/paata` is made with [Remotion](https://www.remotion.dev) in [`video/`](video/), which has its own `package.json` so the site doesn't install it. Timing, taps, camera moves and captions are all in `video/src/timeline.ts`.
+The videos at `/work/paata` and `/work/taskatask` are made with [Remotion](https://www.remotion.dev) in [`video/`](video/), which has its own `package.json` so the site doesn't install it. Each film keeps its timing, taps, camera moves and captions in one file: `video/src/timeline.ts` for Paata and `video/src/taskatask-timeline.ts` for TaskaTask. The phone and camera code (`Phone.tsx`, `stage.tsx`) is shared, so check both films after changing it.
 
 ```bash
 cd video
@@ -42,6 +42,10 @@ npm install
 npm run studio   # preview and scrub
 npm run render   # writes public/work/paata/paata.mp4
 npm run poster   # writes public/work/paata/video-poster.jpg
+
+npm run render:taskatask   # writes public/work/taskatask/taskatask.mp4
+npm run poster:taskatask   # writes public/work/taskatask/video-poster.jpg
+npm run hero:taskatask     # writes public/work/taskatask/hero.webp
 ```
 
 ## Deploy

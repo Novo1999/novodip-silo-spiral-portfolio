@@ -2,6 +2,9 @@ import type { ReactNode } from "react";
 import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { LAYERS, SCROLL, TAPS, type LayerId } from "./timeline";
 
+export type Layer<Id extends string> = { id: Id; at: number; enter: "none" | "fade" | "push" | "pop" };
+export type Tap = { at: number; x: number; y: number };
+
 export const W = 1080;
 export const H = 2408;
 const PUSH = 14;
@@ -12,12 +15,12 @@ const inOut = Easing.bezier(0.6, 0, 0.2, 1);
 
 const shot = (name: string) => staticFile(`screens/${name}.webp`);
 
-const Shot = ({ name, y = 0, opacity = 1 }: { name: string; y?: number; opacity?: number }) => (
+export const Shot = ({ name, y = 0, opacity = 1 }: { name: string; y?: number; opacity?: number }) => (
   <Img src={shot(name)} style={{ position: "absolute", left: 0, top: y, width: W, height: H, opacity }} />
 );
 
 /** The strip of a screenshot between two rows, pinned in place (headers, action bars). */
-const Pinned = ({ name, top, bottom }: { name: string; top: number; bottom: number }) => (
+export const Pinned = ({ name, top, bottom }: { name: string; top: number; bottom: number }) => (
   <Img
     src={shot(name)}
     style={{
@@ -31,7 +34,7 @@ const Pinned = ({ name, top, bottom }: { name: string; top: number; bottom: numb
 );
 
 /** Shows children only between two rows; children keep full-screen coordinates. */
-const Region = ({ top, bottom, children }: { top: number; bottom: number; children: ReactNode }) => (
+export const Region = ({ top, bottom, children }: { top: number; bottom: number; children: ReactNode }) => (
   <div style={{ position: "absolute", inset: 0, clipPath: `inset(${top}px 0 ${H - bottom}px 0)` }}>{children}</div>
 );
 
@@ -133,11 +136,11 @@ const SCREENS: Record<LayerId, ReactNode> = {
   care: <Shot name="11-care-reminder" />
 };
 
-const Taps = () => {
+const Taps = ({ taps, color }: { taps: Tap[]; color: string }) => {
   const f = useCurrentFrame();
   return (
     <>
-      {TAPS.map((t) => {
+      {taps.map((t) => {
         const d = f - t.at;
         if (d < -8 || d > 14) return null;
         const scale = interpolate(d, [-8, 0, 14], [1.5, 0.8, 1.7], clamp);
@@ -152,7 +155,7 @@ const Taps = () => {
               width: 124,
               height: 124,
               borderRadius: "50%",
-              backgroundColor: "rgba(190,184,100,0.5)",
+              backgroundColor: color,
               border: "6px solid #fff",
               boxShadow: "0 6px 26px rgba(20,36,8,0.45)",
               opacity,
@@ -183,20 +186,28 @@ export const Bezel = ({ children }: { children: ReactNode }) => (
   </div>
 );
 
-export const PhoneScreens = () => {
+type PlayerProps<Id extends string> = {
+  layers: Layer<Id>[];
+  screens: Record<Id, ReactNode>;
+  taps: Tap[];
+  tapColor: string;
+};
+
+/** Plays a list of layers inside the bezel, with the taps that trigger them. */
+export const PhonePlayer = <Id extends string>({ layers, screens, taps, tapColor }: PlayerProps<Id>) => {
   const f = useCurrentFrame();
-  const current = LAYERS.reduce((n, l, i) => (f >= l.at ? i : n), 0);
-  const { id, at, enter } = LAYERS[current];
+  const current = layers.reduce((n, l, i) => (f >= l.at ? i : n), 0);
+  const { id, at, enter } = layers[current];
   const p = enter === "none" ? 1 : interpolate(f, [at, at + PUSH], [0, 1], { ...clamp, easing: out });
-  const previous = current > 0 && p < 1 ? LAYERS[current - 1].id : null;
+  const previous = current > 0 && p < 1 ? layers[current - 1].id : null;
   const slide = { position: "absolute", inset: 0 } as const;
 
   // "pop" is a push in reverse: the old screen leaves, uncovering the new one.
   if (enter === "pop" && previous) {
     return (
       <Bezel>
-        <div style={{ ...slide, transform: `translateX(${(1 - p) * -260}px)` }}>{SCREENS[id]}</div>
-        <div style={{ ...slide, transform: `translateX(${p * W}px)` }}>{SCREENS[previous]}</div>
+        <div style={{ ...slide, transform: `translateX(${(1 - p) * -260}px)` }}>{screens[id]}</div>
+        <div style={{ ...slide, transform: `translateX(${p * W}px)` }}>{screens[previous]}</div>
       </Bezel>
     );
   }
@@ -204,7 +215,7 @@ export const PhoneScreens = () => {
     <Bezel>
       {previous && (
         <div style={{ ...slide, transform: enter === "push" ? `translateX(${p * -260}px)` : undefined }}>
-          {SCREENS[previous]}
+          {screens[previous]}
         </div>
       )}
       <div
@@ -214,9 +225,13 @@ export const PhoneScreens = () => {
           opacity: enter === "fade" ? p : 1
         }}
       >
-        {SCREENS[id]}
+        {screens[id]}
       </div>
-      <Taps />
+      <Taps taps={taps} color={tapColor} />
     </Bezel>
   );
 };
+
+export const PhoneScreens = () => (
+  <PhonePlayer layers={LAYERS} screens={SCREENS} taps={TAPS} tapColor="rgba(190,184,100,0.5)" />
+);

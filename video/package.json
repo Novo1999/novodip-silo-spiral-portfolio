@@ -2,11 +2,14 @@
   "name": "paata-video",
   "version": "1.0.0",
   "private": true,
-  "description": "Remotion source for the Paata case study film shown at /work/paata",
+  "description": "Remotion source for the case study films shown at /work/paata and /work/taskatask",
   "scripts": {
     "studio": "remotion studio",
     "render": "remotion render Paata ../public/work/paata/paata.mp4 --codec=h264 --crf=26 --x264-preset=slow --muted",
     "poster": "remotion still Paata ../public/work/paata/video-poster.jpg --frame=80 --image-format=jpeg --jpeg-quality=88",
+    "render:taskatask": "remotion render TaskaTask ../public/work/taskatask/taskatask.mp4 --codec=h264 --crf=26 --x264-preset=slow --muted",
+    "poster:taskatask": "remotion still TaskaTask ../public/work/taskatask/video-poster.jpg --frame=80 --image-format=jpeg --jpeg-quality=88",
+    "hero:taskatask": "remotion still TaskaTaskHero ../public/work/taskatask/hero.webp --image-format=webp",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
